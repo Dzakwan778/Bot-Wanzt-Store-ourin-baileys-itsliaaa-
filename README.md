@@ -118,29 +118,256 @@ Untuk mempermudah pemeliharaan (*maintenance*) dan mencegah penumpukan ribuan ba
 
 ```text
 ├── backend/                # Core logic WhatsApp Bot Engine
-│   ├── types/              # Definisi tipe TypeScript & interface
-│   ├── config/             # Pengelola konfigurasi database JSON
-│   ├── services/           # Layanan integrasi (Xaviera, SairiPedia, WhatsApp)
-│   ├── messages/           # Builder pesan interaktif (Menu, Carousel, List)
-│   ├── handlers/           # Dispatcher event & command pemicu
-│   ├── routes/             # API Endpoints untuk Dashboard Frontend
-│   ├── botManager.ts       # Controller utama siklus hidup bot (Auth, Reconnect)
-│   └── app.ts              # Inisialisasi Express Server
-├── src/                    # Frontend Dashboard (React + Vite)
-│   ├── components/
-│   │   ├── layout/         # Sidebar, TopNav, dan struktur responsif
-│   │   ├── tabs/           # Konten modular per kategori dashboard
-│   │   ├── modals/         # Modal setup toko & interaksi tombol
-│   │   ├── auth/           # Halaman Login & Keamanan
-│   │   ├── connection/     # Panel kontrol koneksi WhatsApp
-│   │   └── terminal/       # Live Log Stream dari backend
-│   ├── hooks/              # Custom hooks untuk state & data fetching
-│   ├── types/              # Interface data frontend
-│   └── App.tsx             # Root component & state management
-├── database/               # Berkas penyimpanan data JSON (Commands, Transaksi, Sesi)
-├── server.ts               # Entry point utama (Vite Middleware + Express)
-├── commands_config.json    # Konfigurasi pesan & tombol dinamis
-└── vite.config.ts          # Konfigurasi bundler & proxy API
+Directory structure:
+└── techgoalsupport-ai-bot-wanzt-store-ourin-baileys-itsliaaa-/
+    ├── ecosystem.config.cjs
+    ├── index.html
+    ├── INSTALASI.md
+    ├── LICENSE
+    ├── metadata.json
+    ├── package.json
+    ├── server.ts
+    ├── tsconfig.json
+    ├── vite.config.ts
+    ├── wanzt-bot.zip
+    ├── .env.example
+    ├── admin-backend/
+    │   ├── routes/
+    │   │   ├── adminRoutes.ts
+    │   │   ├── authAdminRoutes.ts
+    │   │   ├── broadcastRoutes.ts
+    │   │   ├── expiryRoutes.ts
+    │   │   ├── impersonateRoutes.ts
+    │   │   ├── masterSettingsRoutes.ts
+    │   │   ├── messageRoutes.ts
+    │   │   ├── partnerAdminRoutes.ts
+    │   │   ├── partnerPublicRoutes.ts
+    │   │   ├── reportAdminRoutes.ts
+    │   │   ├── statsRoutes.ts
+    │   │   ├── telegramAdminRoutes.ts
+    │   │   ├── templateRoutes.ts
+    │   │   ├── tenantRoutes.ts
+    │   │   └── tokenRoutes.ts
+    │   ├── services/
+    │   │   ├── adminMessagingService.ts
+    │   │   ├── broadcastUtils.test.ts
+    │   │   ├── broadcastUtils.ts
+    │   │   ├── masterAdminContactService.ts
+    │   │   ├── masterAdminUtils.test.ts
+    │   │   ├── masterAdminUtils.ts
+    │   │   ├── partnerApiService.ts
+    │   │   ├── partnerApiUtils.test.ts
+    │   │   ├── partnerApiUtils.ts
+    │   │   ├── securitySesi5.test.ts
+    │   │   ├── telegramAdminService.ts
+    │   │   ├── templateService.ts
+    │   │   ├── tenantExpiryUtils.test.ts
+    │   │   ├── tenantExpiryUtils.ts
+    │   │   ├── tenantManager.ts
+    │   │   ├── tenantService.ts
+    │   │   ├── tenantStatusService.ts
+    │   │   └── tokenService.ts
+    │   ├── types/
+    │   │   └── admin.types.ts
+    │   └── utils/
+    │       ├── adminSecurityUtils.test.ts
+    │       ├── adminSecurityUtils.ts
+    │       ├── generatorUtils.ts
+    │       ├── passwordCrypto.test.ts
+    │       ├── passwordCrypto.ts
+    │       └── phoneUtils.ts
+    ├── admin-frontend/
+    │   ├── index.html
+    │   ├── vite.config.ts
+    │   └── src/
+    │       ├── index.css
+    │       ├── main.tsx
+    │       ├── components/
+    │       │   ├── auth/
+    │       │   │   └── AdminLoginPage.tsx
+    │       │   ├── dashboard/
+    │       │   │   ├── StatCards.tsx
+    │       │   │   ├── TableControls.tsx
+    │       │   │   ├── TenantTable.tsx
+    │       │   │   └── TenantTableRow.tsx
+    │       │   ├── layout/
+    │       │   │   └── AdminHeader.tsx
+    │       │   └── modals/
+    │       │       ├── ConfirmBroadcastActionModal.tsx
+    │       │       ├── CreatePartnerKeyModal.tsx
+    │       │       ├── CreateTokenModal.tsx
+    │       │       ├── DeletePartnerKeyModal.tsx
+    │       │       ├── DeleteTemplateModal.tsx
+    │       │       ├── DeleteTenantModal.tsx
+    │       │       ├── ExtendTenantModal.tsx
+    │       │       ├── PartnerKeyCreatedModal.tsx
+    │       │       ├── ResetPasswordModal.tsx
+    │       │       ├── SendMessageModal.tsx
+    │       │       ├── SendTelegramMessageModal.tsx
+    │       │       ├── ToggleSuspendModal.tsx
+    │       │       └── TokenCreatedModal.tsx
+    │       ├── types/
+    │       │   └── admin.types.ts
+    │       └── utils/
+    │           ├── adminAuth.ts
+    │           ├── broadcastFormat.test.ts
+    │           ├── broadcastFormat.ts
+    │           ├── durationFormat.test.ts
+    │           ├── durationFormat.ts
+    │           ├── masterAdminHelpers.ts
+    │           └── phoneHelper.ts
+    ├── backend/
+    │   ├── app.ts
+    │   ├── package.json
+    │   ├── server.ts
+    │   ├── standalone.ts
+    │   ├── database/
+    │   │   └── tenantContext.ts
+    │   ├── handlers/
+    │   │   ├── dmFilterUtils.test.ts
+    │   │   ├── dmFilterUtils.ts
+    │   │   ├── hideTagHandler.test.ts
+    │   │   ├── hideTagHandler.ts
+    │   │   ├── hideTagUtils.test.ts
+    │   │   ├── hideTagUtils.ts
+    │   │   ├── orderPricingUtils.test.ts
+    │   │   └── orderPricingUtils.ts
+    │   ├── messages/
+    │   │   ├── adminContactMessage.ts
+    │   │   ├── carouselMessage.ts
+    │   │   ├── listMessage.ts
+    │   │   └── menuMessage.ts
+    │   ├── middleware/
+    │   │   ├── tenantAuth.test.ts
+    │   │   └── tenantAuth.ts
+    │   ├── routes/
+    │   │   ├── apartmentRoutes.ts
+    │   │   ├── authRoutes.ts
+    │   │   ├── botRoutes.ts
+    │   │   ├── lunasQrisRoutes.ts
+    │   │   ├── mediaRoutes.ts
+    │   │   ├── pricingRoutes.ts
+    │   │   ├── promoRoutes.ts
+    │   │   ├── reportRoutes.ts
+    │   │   ├── telegramRoutes.ts
+    │   │   ├── tenantTemplateRoutes.ts
+    │   │   ├── tenantTokenRoutes.ts
+    │   │   ├── transactionRoutes.ts
+    │   │   └── xavieraRoutes.ts
+    │   ├── services/
+    │   │   ├── apartmentManager.ts
+    │   │   ├── expiryWarningService.ts
+    │   │   ├── expiryWarningUtils.test.ts
+    │   │   ├── expiryWarningUtils.ts
+    │   │   ├── groupService.ts
+    │   │   ├── lunasQrisService.ts
+    │   │   ├── lunasQrisWebhook.test.ts
+    │   │   ├── mediaManager.ts
+    │   │   ├── placeholderHelper.ts
+    │   │   ├── quoteHelper.ts
+    │   │   ├── reportService.test.ts
+    │   │   └── securitySesi6.test.ts
+    │   ├── types/
+    │   │   ├── apartment.types.ts
+    │   │   ├── bot.types.ts
+    │   │   └── qrcode.d.ts
+    │   └── utils/
+    │       ├── corsSecurity.ts
+    │       ├── reportValidation.test.ts
+    │       ├── reportValidation.ts
+    │       ├── storeInfoValidator.test.ts
+    │       ├── storeInfoValidator.ts
+    │       ├── urlSecurity.test.ts
+    │       └── urlSecurity.ts
+    ├── brain/
+    │   ├── DESIGN (2).md
+    │   └── Promt.md
+    ├── dist-admin/
+    │   └── index.html
+    ├── frontend/
+    │   ├── index.html
+    │   ├── package.json
+    │   ├── vite.config.ts
+    │   └── src/
+    │       ├── App.tsx
+    │       ├── index.css
+    │       ├── main.tsx
+    │       ├── vite-env.d.ts
+    │       ├── components/
+    │       │   ├── auth/
+    │       │   │   └── LoginPage.tsx
+    │       │   ├── layout/
+    │       │   │   ├── DesktopTopNav.tsx
+    │       │   │   ├── Navbar.tsx
+    │       │   │   └── StoreProfileHeader.tsx
+    │       │   ├── modals/
+    │       │   │   ├── ExpiredAccountModal.tsx
+    │       │   │   ├── MandatoryStoreSetupModal.tsx
+    │       │   │   ├── SuspendedAccountModal.tsx
+    │       │   │   ├── TemplatePickerModal.tsx
+    │       │   │   └── TenantReportDetailModal.tsx
+    │       │   ├── tabs/
+    │       │   │   └── TabLaporan.tsx
+    │       │   └── terminal/
+    │       │       └── LiveTerminal.tsx
+    │       ├── config/
+    │       │   └── adminContact.ts
+    │       ├── hooks/
+    │       │   ├── useAuth.ts
+    │       │   ├── useBotConnection.ts
+    │       │   ├── useButtonModal.ts
+    │       │   ├── useLunasQrisData.ts
+    │       │   ├── usePricingConfig.ts
+    │       │   ├── usePromos.ts
+    │       │   ├── useTransactions.ts
+    │       │   ├── useWhatsAppGroups.ts
+    │       │   └── useXavieraData.ts
+    │       ├── types/
+    │       │   ├── dashboard.types.ts
+    │       │   └── qrcode.d.ts
+    │       └── utils/
+    │           ├── durationFormat.ts
+    │           ├── phoneUtils.ts
+    │           ├── reportHelpers.test.ts
+    │           ├── reportHelpers.ts
+    │           ├── storeInfoValidation.test.ts
+    │           ├── storeInfoValidation.ts
+    │           ├── tokenInputUtils.test.ts
+    │           ├── tokenInputUtils.ts
+    │           ├── urlValidation.test.ts
+    │           └── urlValidation.ts
+    ├── security-audit-skill-main/
+    │   ├── README.md
+    │   ├── LICENSE
+    │   ├── skills/
+    │   │   └── security-audit/
+    │   │       ├── AI-AND-LLM.md
+    │   │       ├── CLIENT-SIDE.md
+    │   │       ├── CLOUD-AND-DEPLOYMENT.md
+    │   │       ├── DATA-ISOLATION-AND-LIFECYCLE.md
+    │   │       ├── DESKTOP-MOBILE-AND-LOCAL-IPC.md
+    │   │       ├── MEMORY-SAFETY-AND-BINARY.md
+    │   │       ├── PROTOCOLS-RPC-AND-MESSAGING.md
+    │   │       ├── RESOURCE-EXHAUSTION-AND-AVAILABILITY.md
+    │   │       ├── SUPPLY-CHAIN-AND-RELEASE.md
+    │   │       └── WEB-PROTOCOL-AND-AUTH.md
+    │   └── wanzt-bot/
+    │       ├── run-1/
+    │       │   ├── architecture.md
+    │       │   ├── NEEDS-VALIDATION.md
+    │       │   ├── run-metadata.json
+    │       │   └── agents/
+    │       │       └── verifier-local/
+    │       │           ├── artifacts/
+    │       │           │   └── local-poc-results.json
+    │       │           └── scratch/
+    │       │               └── local-poc-results.json
+    │       └── tools/
+    │           └── promote-artifact.mjs
+    └── zipdisini/
+        ├── hideTagHandler.ts
+        ├── INSTALASI.md
+        └── .env.example
 ```
 
 ### 📱 Optimasi Responsif & Tablet
